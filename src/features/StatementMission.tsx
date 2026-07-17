@@ -5,43 +5,62 @@ import { statements } from "../content/observationCase";
 import type { RelationStatus } from "../domain/types";
 
 const labels: Record<RelationStatus, string> = {
-  supported: "자료가 지지함",
-  "not-supported": "자료만으로 어려움",
-  "too-broad": "범위가 너무 넓음",
+  supported: "자료와 맞아요",
+  "not-supported": "이 자료만으로는 몰라요",
+  "too-broad": "너무 넓게 말했어요",
 };
 
 export function StatementMission({ onBack, onComplete }: { onBack: () => void; onComplete: () => void }) {
   const [answers, setAnswers] = useState<Record<string, RelationStatus>>({});
   const [checked, setChecked] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
+  const [firstWrongIndex, setFirstWrongIndex] = useState(-1);
+  const [reviewMessage, setReviewMessage] = useState("문장을 읽고 알맞은 답을 하나씩 골라요.");
   const correctCount = statements.filter((statement) => answers[statement.id] === statement.status).length;
 
   function check() {
+    const wrongIndex = statements.findIndex((statement) => answers[statement.id] !== statement.status);
     setChecked(true);
-    setIsComplete(correctCount === statements.length);
+    setFirstWrongIndex(wrongIndex);
+    setIsComplete(wrongIndex === -1);
+    setReviewMessage(wrongIndex === -1
+      ? "여섯 문장의 답과 이유를 모두 확인했어요."
+      : `${wrongIndex + 1}번 문장부터 다시 볼게요.`);
+
+    if (wrongIndex >= 0) {
+      requestAnimationFrame(() => {
+        const card = document.getElementById(`statement-${statements[wrongIndex].id}`);
+        card?.focus({ preventScroll: true });
+        card?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "center",
+        });
+      });
+    }
   }
 
   return (
     <section className="statement-mission" aria-labelledby="statement-title">
-      <div className="mission-heading-row"><div><p className="mission-number">사건 4 · 관계 문장실</p><h2 id="statement-title">자료가 말해 주는 만큼만</h2><p>함께 변한 관계와 지나친 원인·일반화를 구분해요.</p></div><div className="status-key"><span className="key-supported">근거 있음</span><span className="key-caution">판단 조심</span><span className="key-wide">범위 확인</span></div></div>
+      <div className="mission-heading-row"><div><p className="mission-number">사건 4 · 문장 확인</p><h2 id="statement-title">이 문장을 자료로 확인할 수 있을까요?</h2><p>자료와 맞는 말인지, 이 자료만으로는 모르는 말인지, 너무 넓게 말한 것인지 골라요.</p></div><div className="status-key"><span className="key-supported">자료와 맞아요</span><span className="key-caution">더 살펴봐요</span><span className="key-wide">너무 넓은 말</span></div></div>
+      <p className="statement-review-message" role="status" aria-live="polite">{reviewMessage}</p>
       <div className="statement-list">
         {statements.map((statement, index) => {
           const isCorrect = checked && answers[statement.id] === statement.status;
           const isWrong = checked && answers[statement.id] && !isCorrect;
           return (
-            <article key={statement.id} className={`statement-card ${isCorrect ? "correct" : ""} ${isWrong ? "incorrect" : ""}`}>
+            <article id={`statement-${statement.id}`} key={statement.id} tabIndex={-1} className={`statement-card ${isCorrect ? "correct" : ""} ${isWrong ? "incorrect" : ""} ${firstWrongIndex === index ? "first-wrong" : ""}`}>
               <span className="statement-index">{String(index + 1).padStart(2, "0")}</span>
               <div className="statement-body"><p>{statement.text}</p>
-                <fieldset><legend className="sr-only">문장 판정</legend><div className="decision-buttons">
-                  {(Object.keys(labels) as RelationStatus[]).map((status) => <label key={status}><input type="radio" name={statement.id} checked={answers[statement.id] === status} onChange={() => { setAnswers({ ...answers, [statement.id]: status }); setChecked(false); setIsComplete(false); }} /><span>{labels[status]}</span></label>)}
+                <fieldset><legend className="sr-only">{index + 1}번 문장 답 고르기</legend><div className="decision-buttons">
+                  {(Object.keys(labels) as RelationStatus[]).map((status) => <label key={status}><input type="radio" name={statement.id} checked={answers[statement.id] === status} onChange={() => { setAnswers({ ...answers, [statement.id]: status }); setChecked(false); setIsComplete(false); setFirstWrongIndex(-1); setReviewMessage("고친 답을 다시 확인해 보세요."); }} /><span>{labels[status]}</span></label>)}
                 </div></fieldset>
-                {checked && answers[statement.id] && <p className="answer-note">{isCorrect ? "✓ " : "다시 생각해요 · "}{statement.explanation}</p>}
+                {checked && answers[statement.id] && <p className="answer-note">{isCorrect ? "✓ 이유 · " : "여기부터 다시 살펴봐요 · "}{statement.explanation}</p>}
               </div>
             </article>
           );
         })}
       </div>
-      <div className={`submit-strip ${isComplete ? "complete" : ""}`} role={isComplete ? "status" : undefined}><div><strong>{checked ? `${correctCount} / ${statements.length}개 확인` : `판정 완료 ${Object.keys(answers).length} / ${statements.length}`}</strong><p>{isComplete ? "여섯 문장의 근거를 모두 바르게 구분했어요." : checked && correctCount < statements.length ? "설명을 읽고 선택을 고쳐도 괜찮아요." : "관계가 보여도 원인이라고 바로 말할 수는 없어요."}</p></div>{isComplete ? <button type="button" className="primary-button" onClick={onComplete}>다음 사건으로</button> : <button type="button" className="primary-button" disabled={Object.keys(answers).length < statements.length} onClick={check}>문장 검수하기</button>}</div>
+      <div className={`submit-strip ${isComplete ? "complete" : ""}`} role={isComplete ? "status" : undefined}><div><strong>{checked ? `${correctCount} / ${statements.length}개 확인` : `선택 완료 ${Object.keys(answers).length} / ${statements.length}`}</strong><p>{isComplete ? "여섯 문장의 답과 이유를 모두 확인했어요." : checked && correctCount < statements.length ? "안내된 문장부터 답을 고쳐 보세요." : "함께 변해도 한 가지 값이 원인이라고 바로 말할 수는 없어요."}</p></div>{isComplete ? <button type="button" className="primary-button" onClick={onComplete}>다음 사건으로</button> : <button type="button" className="primary-button" disabled={Object.keys(answers).length < statements.length} onClick={check}>답 확인하기</button>}</div>
       <div className="step-actions"><button type="button" className="text-button" onClick={onBack}>← 이전 사건</button></div>
     </section>
   );

@@ -79,3 +79,21 @@ test("그래프 다음에 숫자표를 보고 세 단계로 답을 고른다", a
   assert.match(source, /답과 이유를 확인해요/);
   assert.doesNotMatch(source, /그래프 관제판|관계 판정표|같은 원자료 표|있는 열/);
 });
+
+test("문장 확인은 쉬운 세 선택지와 첫 오답 이동을 제공한다", async () => {
+  const [mission, content, css] = await Promise.all([
+    readSource("src/features/StatementMission.tsx"),
+    readSource("src/content/observationCase.ts"),
+    readSource("app/globals.css"),
+  ]);
+
+  assert.match(mission, /자료와 맞아요/);
+  assert.match(mission, /이 자료만으로는 몰라요/);
+  assert.match(mission, /너무 넓게 말했어요/);
+  assert.match(mission, /firstWrongIndex/);
+  assert.match(mission, /scrollIntoView/);
+  assert.match(mission, /tabIndex=\{-1\}/);
+  assert.match(content, /태양이 가장 높은 시각/);
+  assert.match(content, /태양 고도·그림자 길이·기온/);
+  assert.match(css, /@media \(max-width: 620px\)[\s\S]*\.decision-buttons\s*\{[\s\S]*grid-template-columns:\s*repeat\(3,\s*1fr\)/);
+});

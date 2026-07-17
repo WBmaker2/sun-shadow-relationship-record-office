@@ -54,14 +54,14 @@ export const statements: RelationshipStatement[] = [
   },
   {
     id: "noon-always",
-    text: "어느 장소에서나 남중은 언제나 12:30이에요.",
+    text: "어느 장소에서나 태양이 가장 높은 시각은 언제나 12:30이에요.",
     status: "too-broad",
     requiredPointIds: ["p-1230"],
     explanation: "12:30은 이 가상 자료의 남중 무렵일 뿐이에요.",
   },
   {
     id: "all-clear-days",
-    text: "모든 맑은 날에는 세 값이 똑같이 나타나요.",
+    text: "모든 맑은 날에는 태양 고도·그림자 길이·기온이 이 기록과 똑같아요.",
     status: "too-broad",
     requiredPointIds: ["p-0830", "p-1630"],
     explanation: "하루의 자료를 모든 날과 장소로 넓힐 수는 없어요.",
