@@ -52,3 +52,17 @@ test("결과 기록에서 고도와 기온 최고 시각을 함께 비교한다"
   assert.match(source, /12:30 태양 고도 최고/);
   assert.match(source, /14:30 기온 최고/);
 });
+
+test("시작과 기록 복원에서 해야 할 일과 진행 수를 알려 준다", async () => {
+  const [guide, timeline] = await Promise.all([
+    readSource("src/features/SafetyGuide.tsx"),
+    readSource("src/features/TimelineMission.tsx"),
+  ]);
+
+  assert.match(guide, /안전 약속 .*\/3 확인/);
+  assert.match(guide, /카메라·망원경·쌍안경/);
+  assert.match(guide, /안전 약속 3가지를 모두 확인하면 시작할 수 있어요/);
+  assert.match(timeline, /해야 할 일:[\s\S]*가장 이른 시각부터 카드를 눌러요/);
+  assert.match(timeline, /기록판에 놓기/);
+  assert.doesNotMatch(timeline, /검수된 모형 자료|남중 무렵|통풍되는 곳/);
+});

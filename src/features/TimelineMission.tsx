@@ -44,16 +44,17 @@ export function TimelineMission({ onBack, onComplete }: Props) {
     <section className="record-mission" aria-labelledby="timeline-title">
       <div className="mission-heading-row">
         <div><p className="mission-number">사건 1 · 시간 기록판</p><h2 id="timeline-title">뒤섞인 하루 기록 복원</h2><p>같은 시각의 세 값은 한 장의 기록 카드에 들어 있어요.</p></div>
-        <span className="case-stamp">검수된 모형 자료</span>
+        <span className="case-stamp">연습용 관측 기록</span>
       </div>
       <ConditionSheet />
       <div className="timeline-workspace">
         <div className="card-bank">
           <h3>흩어진 시각 카드</h3>
+          <p className="task-prompt"><strong>해야 할 일:</strong> 가장 이른 시각부터 카드를 눌러요.</p>
           <div className="time-card-list">
             {available.map((id) => {
               const point = dayCase.points.find((item) => item.id === id)!;
-              return <button key={id} type="button" className="time-card" onClick={() => placeCard(id, point.clockTime)}><strong>{point.clockTime}</strong><span>기록 열기</span></button>;
+              return <button key={id} type="button" className="time-card" onClick={() => placeCard(id, point.clockTime)}><strong>{point.clockTime}</strong><span>기록판에 놓기</span></button>;
             })}
             {available.length === 0 && <p className="empty-bank">모든 카드를 기록판에 놓았어요.</p>}
           </div>
@@ -90,8 +91,8 @@ function ConditionSheet() {
       <div><dt>장소</dt><dd>{dayCase.placeLabel}</dd></div>
       <div><dt>막대</dt><dd>50cm 수직 막대</dd></div>
       <div><dt>바닥</dt><dd>같은 평평한 바닥</dd></div>
-      <div><dt>기온</dt><dd>그늘지고 통풍되는 곳</dd></div>
-      <div><dt>남중 무렵</dt><dd>이 자료에서는 12:30</dd></div>
+      <div><dt>기온</dt><dd>바람이 잘 통하는 그늘</dd></div>
+      <div><dt>태양이 가장 높을 때</dt><dd>이 자료에서는 12:30</dd></div>
     </dl>
   );
 }
