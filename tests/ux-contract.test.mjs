@@ -66,3 +66,16 @@ test("시작과 기록 복원에서 해야 할 일과 진행 수를 알려 준�
   assert.match(timeline, /기록판에 놓기/);
   assert.doesNotMatch(timeline, /검수된 모형 자료|남중 무렵|통풍되는 곳/);
 });
+
+test("그래프 다음에 숫자표를 보고 세 단계로 답을 고른다", async () => {
+  const source = await readSource("src/features/AnalysisMission.tsx");
+  const charts = source.indexOf("<SmallMultipleCharts");
+  const table = source.indexOf("<ObservationTable");
+  const question = source.indexOf('<aside className="question-panel">');
+
+  assert.ok(charts < table && table < question);
+  assert.match(source, /가장 높은 값과 가장 낮은 값을 찾아요/);
+  assert.match(source, /그 아래의 시각을 골라요/);
+  assert.match(source, /답과 이유를 확인해요/);
+  assert.doesNotMatch(source, /그래프 관제판|관계 판정표|같은 원자료 표|있는 열/);
+});
