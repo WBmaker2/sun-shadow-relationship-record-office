@@ -33,5 +33,6 @@ test("server-renders the finished learning app", async () => {
   assert.match(html, /태양을 직접 보지 말고 그림자를 이용해요/);
   assert.match(html, /업데이트 내역/);
   assert.match(html, /2026-07-17/);
+  assert.match(html, /v1\.1\.0/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Starter Project/);
 });
