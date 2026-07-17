@@ -30,9 +30,10 @@ test("server-renders the finished learning app", async () => {
   const html = await response.text();
   assert.match(html, /<title>태양·그림자 관계 기록국/);
   assert.match(html, /하루 기록 세 줄에서 함께 변한 관계를 찾아요/);
-  assert.match(html, /태양을 직접 보지 말고 그림자를 이용해요/);
+  assert.match(html, /태양을 직접 보지 않아요\. 그림자를 이용해요/);
+  assert.match(html, /안전 약속 3가지를 모두 확인하면 시작할 수 있어요/);
   assert.match(html, /업데이트 내역/);
-  assert.match(html, /2026-07-17/);
-  assert.match(html, /v1\.1\.0/);
+  assert.match(html, /2026-07-18/);
+  assert.match(html, /v1\.2\.0/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Starter Project/);
 });

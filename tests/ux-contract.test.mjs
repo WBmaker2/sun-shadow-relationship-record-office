@@ -116,3 +116,9 @@ test("마지막 활동과 완료 화면을 구분하고 v1.2.0을 기록한다",
   assert.doesNotMatch(result, /세 변량 관계 추론 기록|관측 모형|말할 수 있는 범위/);
   assert.equal(JSON.parse(packageJson).version, "1.2.0");
 });
+
+test("모바일 보조 메뉴도 44px 터치 높이를 제공한다", async () => {
+  const css = await readSource("app/globals.css");
+
+  assert.match(css, /@media \(max-width: 620px\)[\s\S]*\.quiet-button\s*\{[\s\S]*min-height:\s*44px/);
+});
