@@ -363,10 +363,10 @@ git add docs/2026-07-18-elementary-student-ux-implementation-record.md docs/supe
 git commit -m "test: verify elementary student ux improvements"
 ```
 
-- [ ] **Step 6: GitHub 푸시와 기존 Sites 배포**
+- [x] **Step 6: 원격 소스 푸시와 기존 Sites 배포**
 
-`main`을 원격에 푸시하고 `.openai/hosting.json`의 기존 Sites 프로젝트에 새 버전을 저장·배포합니다. 배포 후 실제 주소에서 모바일과 데스크톱 핵심 화면을 다시 확인합니다.
+`main` 구현 커밋을 Sites 소스 원격에 푸시하고 `.openai/hosting.json`의 기존 Sites 프로젝트에 새 버전을 저장·배포했습니다. 운영 주소에서 HTTP 200, `v1.2.0`, 쉬운 안전 안내를 다시 확인했습니다. 이 작업 폴더에는 일반 GitHub 원격이 설정되어 있지 않아 별도 GitHub 푸시는 생략했습니다.
 
-- [ ] **Step 7: 최종 완료 표시**
+- [x] **Step 7: 최종 완료 표시**
 
-이 계획의 모든 체크박스를 완료로 바꾸고 배포 주소, 버전, 남은 위험을 구현 기록에 추가합니다.
+이 계획의 모든 체크박스를 완료로 바꾸고 배포 주소, Sites version 3, 남은 실제 학생·Safari 실기기 확인 범위를 구현 기록에 추가했습니다.
