@@ -1,6 +1,6 @@
 # 초등학생 자기주도 사용성 개선 Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** 초등학교 5~6학년 학생이 모바일과 데스크톱에서 어려운 표현에 막히지 않고, 해야 할 일을 바로 이해하며, 오답 뒤 수정할 위치를 쉽게 찾도록 v1.2.0을 구현합니다.
 
@@ -50,7 +50,7 @@
 - Consumes: 기존 `checks`, `placedIds`, `dayCase.points`
 - Produces: `checkedCount: number`, `.task-prompt`, 학생용 안전·기록 복원 문구
 
-- [ ] **Step 1: 실패하는 문구 계약 테스트 작성**
+- [x] **Step 1: 실패하는 문구 계약 테스트 작성**
 
 ```js
 test("시작과 기록 복원에서 해야 할 일과 진행 수를 알려 준다", async () => {
@@ -68,13 +68,13 @@ test("시작과 기록 복원에서 해야 할 일과 진행 수를 알려 준�
 });
 ```
 
-- [ ] **Step 2: 실패 확인**
+- [x] **Step 2: 실패 확인**
 
 Run: `node --test tests/ux-contract.test.mjs`
 
 Expected: 새 테스트가 현재의 `광학 기기`, `기록 열기`, `남중 무렵` 때문에 실패합니다.
 
-- [ ] **Step 3: 최소 구현**
+- [x] **Step 3: 최소 구현**
 
 ```tsx
 const checkedCount = Object.values(checks).filter(Boolean).length;
@@ -92,13 +92,13 @@ const checkedCount = Object.values(checks).filter(Boolean).length;
 <span>기록판에 놓기</span>
 ```
 
-- [ ] **Step 4: 테스트 통과 확인**
+- [x] **Step 4: 테스트 통과 확인**
 
 Run: `node --test tests/ux-contract.test.mjs`
 
 Expected: 모든 UX 계약 테스트가 통과합니다.
 
-- [ ] **Step 5: 커밋**
+- [x] **Step 5: 커밋**
 
 ```bash
 git add tests/ux-contract.test.mjs src/features/SafetyGuide.tsx src/features/TimelineMission.tsx app/globals.css
@@ -116,7 +116,7 @@ git commit -m "feat: clarify student task guidance"
 - Consumes: `SmallMultipleCharts`, `ObservationTable`, `highlighted`, `setHighlighted`
 - Produces: `.analysis-data-column`, `.task-steps`, 그래프 다음에 오는 숫자표
 
-- [ ] **Step 1: 실패하는 화면 순서 테스트 작성**
+- [x] **Step 1: 실패하는 화면 순서 테스트 작성**
 
 ```js
 test("그래프 다음에 숫자표를 보고 세 단계로 답을 고른다", async () => {
@@ -133,13 +133,13 @@ test("그래프 다음에 숫자표를 보고 세 단계로 답을 고른다", a
 });
 ```
 
-- [ ] **Step 2: 실패 확인**
+- [x] **Step 2: 실패 확인**
 
 Run: `node --test tests/ux-contract.test.mjs`
 
 Expected: 숫자표가 질문 뒤에 있고 기존 어려운 표현이 남아 있어 실패합니다.
 
-- [ ] **Step 3: 자료 영역과 문제 영역 재배치**
+- [x] **Step 3: 자료 영역과 문제 영역 재배치**
 
 ```tsx
 <div className="analysis-grid">
@@ -157,13 +157,13 @@ Expected: 숫자표가 질문 뒤에 있고 기존 어려운 표현이 남아 �
 </div>
 ```
 
-- [ ] **Step 4: 테스트 통과 확인**
+- [x] **Step 4: 테스트 통과 확인**
 
 Run: `node --test tests/ux-contract.test.mjs`
 
 Expected: 화면 순서와 쉬운 문구 계약이 통과합니다.
 
-- [ ] **Step 5: 커밋**
+- [x] **Step 5: 커밋**
 
 ```bash
 git add tests/ux-contract.test.mjs src/features/AnalysisMission.tsx app/globals.css
@@ -182,7 +182,7 @@ git commit -m "feat: align graph evidence with questions"
 - Consumes: `statements`, `answers`, `RelationStatus`
 - Produces: `firstWrongIndex: number`, `statement-${id}` 포커스 대상, 쉬운 3열 판정 선택지
 
-- [ ] **Step 1: 실패하는 오답 복귀 테스트 작성**
+- [x] **Step 1: 실패하는 오답 복귀 테스트 작성**
 
 ```js
 test("문장 확인은 쉬운 세 선택지와 첫 오답 이동을 제공한다", async () => {
@@ -204,13 +204,13 @@ test("문장 확인은 쉬운 세 선택지와 첫 오답 이동을 제공한다
 });
 ```
 
-- [ ] **Step 2: 실패 확인**
+- [x] **Step 2: 실패 확인**
 
 Run: `node --test tests/ux-contract.test.mjs`
 
 Expected: 기존 판정 문구와 모바일 단일 열 배치 때문에 실패합니다.
 
-- [ ] **Step 3: 첫 오답 계산과 이동 구현**
+- [x] **Step 3: 첫 오답 계산과 이동 구현**
 
 ```tsx
 function check() {
@@ -234,13 +234,13 @@ function check() {
 
 각 문장 카드는 `id`, `tabIndex={-1}`, 첫 오답 안내를 받고 선택지는 승인된 쉬운 문구를 사용합니다.
 
-- [ ] **Step 4: 테스트 통과 확인**
+- [x] **Step 4: 테스트 통과 확인**
 
 Run: `node --test tests/ux-contract.test.mjs`
 
 Expected: 문장 표현, 오답 이동, 모바일 3열 계약이 통과합니다.
 
-- [ ] **Step 5: 커밋**
+- [x] **Step 5: 커밋**
 
 ```bash
 git add tests/ux-contract.test.mjs src/features/StatementMission.tsx src/content/observationCase.ts app/globals.css
@@ -260,7 +260,7 @@ git commit -m "feat: guide students back to first wrong statement"
 - Consumes: 기존 `step`, `stepIndex`, `seasonRecords`, `dayCase`
 - Produces: `progressLabel`, `nextLabel`, 학생용 계절·결과 문구, `v1.2.0`
 
-- [ ] **Step 1: 실패하는 단계·버전 테스트 작성**
+- [x] **Step 1: 실패하는 단계·버전 테스트 작성**
 
 ```js
 test("마지막 활동과 완료 화면을 구분하고 v1.2.0을 기록한다", async () => {
@@ -283,13 +283,13 @@ test("마지막 활동과 완료 화면을 구분하고 v1.2.0을 기록한다",
 });
 ```
 
-- [ ] **Step 2: 실패 확인**
+- [x] **Step 2: 실패 확인**
 
 Run: `node --test tests/ux-contract.test.mjs`
 
 Expected: 기존 6/6 진행 표현, 계절 용어, 결과 제목, v1.1.0 때문에 실패합니다.
 
-- [ ] **Step 3: 단계 파생 문구와 쉬운 결과 문구 구현**
+- [x] **Step 3: 단계 파생 문구와 쉬운 결과 문구 구현**
 
 ```tsx
 const progressLabel = step === "result" ? "모든 활동 완료" : step === "season" ? "마지막 활동" : `현재 ${currentStage}단계 / 6단계`;
@@ -298,13 +298,13 @@ const nextLabel = step === "season" ? "다음 · 결과 보기" : nextStep ? `�
 
 `package.json`, 푸터, 업데이트 내역은 `v1.2.0 · 2026-07-18`로 맞추고 기존 v1.1.0 기록은 아래에 보존합니다.
 
-- [ ] **Step 4: 테스트 통과 확인**
+- [x] **Step 4: 테스트 통과 확인**
 
 Run: `node --test tests/ux-contract.test.mjs`
 
 Expected: 단계, 쉬운 계절·결과 문구, 버전 계약이 통과합니다.
 
-- [ ] **Step 5: 커밋**
+- [x] **Step 5: 커밋**
 
 ```bash
 git add tests/ux-contract.test.mjs src/features/SeasonMission.tsx src/features/ResultRecord.tsx src/app/SunShadowApp.tsx package.json package-lock.json
@@ -321,7 +321,7 @@ git commit -m "feat: complete student friendly v1.2 flow"
 - Consumes: Tasks 1~4의 검증된 UI와 v1.2.0
 - Produces: 검증·자체 리뷰·배포 결과 기록과 새 Sites 버전
 
-- [ ] **Step 1: 정적 검사와 전체 자동 검사**
+- [x] **Step 1: 정적 검사와 전체 자동 검사**
 
 Run:
 
@@ -333,15 +333,15 @@ npm test
 
 Expected: 타입 오류 0건, 린트 오류 0건, 모든 자동 테스트와 빌드 통과.
 
-- [ ] **Step 2: 모바일·태블릿·데스크톱 실사용 검증**
+- [x] **Step 2: 모바일·태블릿·데스크톱 실사용 검증**
 
 검증 화면은 375×812, 768×1024, 1280×900으로 확인합니다. 모바일에서 안전 약속, 기록 오배치, 그래프 오답, 문장 오답 자동 이동, 계절 오답, 결과 완료를 직접 진행합니다. 키보드 포커스, 가로 넘침, 콘솔 오류도 확인합니다.
 
-- [ ] **Step 3: 승인 설계와 구현 비교 검토**
+- [x] **Step 3: 승인 설계와 구현 비교 검토**
 
 `docs/superpowers/specs/2026-07-18-elementary-student-ux-design.md`의 완료 조건 9개를 구현과 대조합니다. 누락은 수정하고 관련 검사를 다시 실행합니다.
 
-- [ ] **Step 4: 구현 기록 작성**
+- [x] **Step 4: 구현 기록 작성**
 
 문서에 다음 표를 실제 결과로 채웁니다.
 
@@ -356,7 +356,7 @@ Expected: 타입 오류 0건, 린트 오류 0건, 모든 자동 테스트와 빌
 | 콘솔 오류 | 0건 |
 ```
 
-- [ ] **Step 5: 구현과 기록 커밋**
+- [x] **Step 5: 구현과 기록 커밋**
 
 ```bash
 git add docs/2026-07-18-elementary-student-ux-implementation-record.md docs/superpowers/plans/2026-07-18-elementary-student-ux-implementation.md
