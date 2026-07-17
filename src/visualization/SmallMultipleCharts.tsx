@@ -11,6 +11,8 @@ const series = [
 ];
 
 export function SmallMultipleCharts({ selectedPointId, onSelect }: { selectedPointId?: string; onSelect?: (id: string) => void }) {
+  const selectedPoint = dayCase.points.find((point) => point.id === selectedPointId) ?? dayCase.points[0];
+
   return (
     <div className="small-multiples">
       {series.map((item) => {
@@ -37,12 +39,15 @@ export function SmallMultipleCharts({ selectedPointId, onSelect }: { selectedPoi
                 </g>
               ))}
             </svg>
-            <div className="chart-time-buttons" aria-label={`${item.label} 시각 선택`}>
-              {dayCase.points.map((point) => <button key={point.id} type="button" aria-pressed={selectedPointId === point.id} onClick={() => onSelect?.(point.id)}>{point.clockTime}</button>)}
-            </div>
           </section>
         );
       })}
+      {onSelect && <div className="shared-time-selector">
+        <div className="shared-time-heading"><div><strong>공통 시각 선택</strong><p>한 시각을 누르면 세 그래프의 기준선이 함께 움직여요.</p></div><span><b>{selectedPoint.clockTime}</b> · 고도 {selectedPoint.solarElevationDeg}° · 그림자 {selectedPoint.shadowLengthCm}cm · 기온 {selectedPoint.airTemperatureC}°C</span></div>
+        <div className="chart-time-buttons" aria-label="세 그래프 공통 시각 선택">
+          {dayCase.points.map((point) => <button key={point.id} type="button" aria-pressed={selectedPointId === point.id} onClick={() => onSelect(point.id)}>{point.clockTime}</button>)}
+        </div>
+      </div>}
     </div>
   );
 }
