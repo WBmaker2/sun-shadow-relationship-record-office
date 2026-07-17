@@ -122,3 +122,15 @@ test("모바일 보조 메뉴도 44px 터치 높이를 제공한다", async () =
 
   assert.match(css, /@media \(max-width: 620px\)[\s\S]*\.quiet-button\s*\{[\s\S]*min-height:\s*44px/);
 });
+
+test("단계 이동과 선택 카드는 동작 줄이기와 키보드 포커스를 지원한다", async () => {
+  const [app, css] = await Promise.all([
+    readSource("src/app/SunShadowApp.tsx"),
+    readSource("app/globals.css"),
+  ]);
+
+  assert.match(app, /prefers-reduced-motion: reduce/);
+  assert.match(css, /\.time-question input:focus-visible \+ span/);
+  assert.match(css, /\.decision-buttons input:focus-visible \+ span/);
+  assert.match(css, /\.large-choice-grid input:focus-visible \+ span/);
+});
