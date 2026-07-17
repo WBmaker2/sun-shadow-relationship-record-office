@@ -1,0 +1,30 @@
+"use client";
+
+import { useState } from "react";
+import { seasonRecords } from "../content/observationCase";
+
+export function SeasonMission({ onBack, onComplete }: { onBack: () => void; onComplete: () => void }) {
+  const [answer, setAnswer] = useState("");
+  const [message, setMessage] = useState("같은 장소의 세 계절 모형을 비교하세요.");
+
+  function check() {
+    if (answer === "together") { setMessage("두 값이 함께 커지는 관계를 찾았어요!"); window.setTimeout(onComplete, 750); }
+    else setMessage("남중 고도와 낮 길이의 숫자를 작은 값부터 비교해 보세요.");
+  }
+
+  return (
+    <section className="season-mission" aria-labelledby="season-title">
+      <div className="mission-heading-row"><div><p className="mission-number">사건 5 · 계절 기록 확장국</p><h2 id="season-title">같은 장소, 다른 계절</h2><p>남중 고도와 낮 길이가 어떻게 함께 달라지는지 찾아요.</p></div><span className="case-stamp">같은 가상 장소</span></div>
+      <div className="season-cards">
+        {seasonRecords.map((record, index) => <article key={record.seasonId} className={`season-card season-${index + 1}`}><div className="season-sky"><span className="season-sun" style={{ bottom: `${22 + record.solarNoonElevationDeg * 0.55}%` }} /><span className="season-horizon" /></div><p className="season-label">{record.label}</p><dl><div><dt>남중 고도</dt><dd>{record.solarNoonElevationDeg}°</dd></div><div><dt>낮 길이</dt><dd>{Math.floor(record.daylightMinutes / 60)}시간 {record.daylightMinutes % 60 ? `${record.daylightMinutes % 60}분` : ""}</dd></div></dl></article>)}
+      </div>
+      <div className="season-question"><h3>이 자료에서 찾을 수 있는 관계는?</h3><div className="large-choice-grid">
+        <label><input type="radio" name="season-relation" value="together" checked={answer === "together"} onChange={(event) => setAnswer(event.target.value)} /><span><strong>함께 커져요</strong>남중 고도가 높은 계절에 낮도 길어요.</span></label>
+        <label><input type="radio" name="season-relation" value="opposite" checked={answer === "opposite"} onChange={(event) => setAnswer(event.target.value)} /><span><strong>반대로 변해요</strong>남중 고도가 높을수록 낮은 짧아요.</span></label>
+        <label><input type="radio" name="season-relation" value="none" checked={answer === "none"} onChange={(event) => setAnswer(event.target.value)} /><span><strong>관계가 없어요</strong>두 값은 서로 달라지지 않아요.</span></label>
+      </div><button type="button" className="primary-button" disabled={!answer} onClick={check}>계절 관계 확인하기</button><p className="live-message" aria-live="polite">{message}</p></div>
+      <div className="limitation-note"><strong>자료의 범위</strong><p>같은 장소의 모형 자료에서 찾은 관계예요. 세계 어느 곳의 낮 길이도 정확히 계산한다는 뜻은 아니에요.</p></div>
+      <div className="step-actions"><button type="button" className="text-button" onClick={onBack}>← 이전 사건</button></div>
+    </section>
+  );
+}
