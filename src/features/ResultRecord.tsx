@@ -11,6 +11,7 @@ export function ResultRecord({ onBack, onRestart }: { onBack: () => void; onRest
         <article><span>03</span><h3>기온의 시간차</h3><p>기온 최고는 태양 고도 최고보다 2시간 늦었어요.</p><strong>근거 · 12:30 → 14:30</strong></article>
         <article><span>04</span><h3>말할 수 있는 범위</h3><p>함께 변해도 한 값만이 다른 값의 원인이라고 정할 수 없어요.</p><strong>근거 · 이 장소·날짜의 자료</strong></article>
       </div>
+      <div className="lag-compare" aria-label="태양 고도 최고와 기온 최고 시간차"><div><span>태양 고도 최고</span><strong>12:30 태양 고도 최고</strong></div><b>2시간 뒤 →</b><div><span>기온 최고</span><strong>14:30 기온 최고</strong></div></div>
       <SmallMultipleCharts selectedPointId="p-1230" />
       <div className="result-table-wrap"><h3>복원한 하루 기록</h3><div className="mobile-records">{dayCase.points.map((point) => <article key={point.id}><strong>{point.clockTime}</strong><span>고도 {point.solarElevationDeg}°</span><span>그림자 {point.shadowLengthCm}cm</span><span>기온 {point.airTemperatureC}°C</span></article>)}</div></div>
       <div className="next-activity"><div><span className="next-icon" aria-hidden="true">↗</span><div><strong>교실 밖에서도 확인해 볼까요?</strong><p>교사와 함께 같은 막대를 안전하게 관측하고, 가상 자료와 다른 점을 찾아보세요.</p></div></div><p>태양은 직접 보지 않아요 · 그늘에서 기온을 재요</p></div>

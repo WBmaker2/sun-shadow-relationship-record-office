@@ -28,6 +28,8 @@ export function SunShadowApp() {
   const [dialog, setDialog] = useState<"updates" | "teacher" | null>(null);
   const mainHeadingRef = useRef<HTMLHeadingElement>(null);
   const stepIndex = steps.findIndex((item) => item.id === step);
+  const currentStage = Math.min(stepIndex + 1, 6);
+  const nextStep = stepIndex < steps.length - 1 ? steps[stepIndex + 1] : null;
 
   useEffect(() => {
     mainHeadingRef.current?.focus();
@@ -60,9 +62,14 @@ export function SunShadowApp() {
           ))}
         </ol>
       </nav>
+      <section className="mobile-step-summary" aria-label="현재 학습 단계">
+        <div><strong>현재 {currentStage}단계 / 6단계</strong><span>{steps[stepIndex].label}</span></div>
+        <progress max="6" value={currentStage}>{currentStage} / 6</progress>
+        <p>{nextStep ? `다음 · ${nextStep.label}` : "모든 사건 기록 완료"}</p>
+      </section>
 
       <main id="learning-main" className="learning-main">
-        <div className="step-kicker">기록 파일 {Math.min(stepIndex + 1, 6)} / 6</div>
+        <div className="step-kicker">기록 파일 {currentStage} / 6</div>
         <h1 ref={mainHeadingRef} tabIndex={-1} className="sr-focus-heading">
           {steps[stepIndex].label}
         </h1>
@@ -77,12 +84,18 @@ export function SunShadowApp() {
 
       <footer className="site-footer">
         <p><strong>안전 약속</strong> 태양을 직접 보지 말고 그림자를 이용해요.</p>
-        <p>v1.0.0 · 2026-07-17 · 개인정보와 학습 결과를 저장하지 않아요.</p>
+        <p>v1.1.0 · 2026-07-17 · 개인정보와 학습 결과를 저장하지 않아요.</p>
       </footer>
 
       {dialog === "updates" && (
         <InfoDialog title="업데이트 내역" onClose={() => setDialog(null)}>
           <div className="update-entry">
+            <strong>2026-07-17 · v1.1.0</strong>
+            <p>정답 뒤 자동 이동을 없애고 학생이 직접 다음 사건으로 이동하도록 바꿨어요.</p>
+            <p>그래프 시각 버튼을 하나로 모으고 모바일 단계 안내와 구체적인 오답 힌트를 추가했어요.</p>
+            <p>결과 기록에서 12:30과 14:30의 시간차를 한눈에 비교할 수 있어요.</p>
+          </div>
+          <div className="update-entry previous">
             <strong>2026-07-17 · v1.0.0</strong>
             <p>관계 사건 5개와 추론 기록을 처음 만들었어요.</p>
             <p>세 그래프의 최고·최저 시각과 기온 시간차를 비교할 수 있어요.</p>
