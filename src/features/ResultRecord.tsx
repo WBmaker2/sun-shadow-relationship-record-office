@@ -4,12 +4,12 @@ import { SmallMultipleCharts } from "../visualization/SmallMultipleCharts";
 export function ResultRecord({ onBack, onRestart }: { onBack: () => void; onRestart: () => void }) {
   return (
     <section className="result-record" aria-labelledby="result-title">
-      <div className="result-hero"><div><p className="mission-number">세 변량 관계 추론 기록</p><h2 id="result-title">하루 기록의 관계를<br />모두 찾았어요</h2><p>숫자, 시각, 그래프를 근거로 설명할 수 있어요.</p></div><div className="completion-seal"><span>관계 기록</span><strong>완료</strong><small>2026 · 관측 모형</small></div></div>
+      <div className="result-hero"><div><p className="mission-number">오늘의 관계 찾기 기록</p><h2 id="result-title">하루 기록의 관계를<br />모두 찾았어요</h2><p>숫자, 시각, 그래프를 보고 이유를 설명할 수 있어요.</p></div><div className="completion-seal"><span>관계 기록</span><strong>완료</strong><small>2026 · 연습용 관측 자료</small></div></div>
       <div className="finding-grid">
-        <article><span>01</span><h3>고도와 그림자</h3><p>태양 고도가 높아질수록 같은 막대의 그림자는 짧아졌어요.</p><strong>근거 · 20° / 137cm → 60° / 29cm</strong></article>
-        <article><span>02</span><h3>최고·최저 시각</h3><p>태양 고도 최고와 그림자 최저는 12:30으로 같았어요.</p><strong>근거 · 12:30</strong></article>
-        <article><span>03</span><h3>기온의 시간차</h3><p>기온 최고는 태양 고도 최고보다 2시간 늦었어요.</p><strong>근거 · 12:30 → 14:30</strong></article>
-        <article><span>04</span><h3>말할 수 있는 범위</h3><p>함께 변해도 한 값만이 다른 값의 원인이라고 정할 수 없어요.</p><strong>근거 · 이 장소·날짜의 자료</strong></article>
+        <article><span>01</span><h3>태양과 그림자</h3><p>태양 고도가 높아질수록 같은 막대의 그림자는 짧아졌어요.</p><strong>숫자로 확인 · 20° / 137cm → 60° / 29cm</strong></article>
+        <article><span>02</span><h3>같은 시각</h3><p>가장 높은 태양 고도와 가장 짧은 그림자는 12:30에 나타났어요.</p><strong>숫자로 확인 · 12:30</strong></article>
+        <article><span>03</span><h3>기온은 나중에 가장 높아져요</h3><p>가장 높은 기온은 가장 높은 태양 고도보다 2시간 늦게 나타났어요.</p><strong>숫자로 확인 · 12:30 → 14:30</strong></article>
+        <article><span>04</span><h3>이 자료로 확인한 것</h3><p>함께 변해도 한 값만이 다른 값의 원인이라고 정할 수 없어요.</p><strong>확인한 범위 · 이 장소·날짜의 자료</strong></article>
       </div>
       <div className="lag-compare" aria-label="태양 고도 최고와 기온 최고 시간차"><div><span>태양 고도 최고</span><strong>12:30 태양 고도 최고</strong></div><b>2시간 뒤 →</b><div><span>기온 최고</span><strong>14:30 기온 최고</strong></div></div>
       <SmallMultipleCharts selectedPointId="p-1230" />

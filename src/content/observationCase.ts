@@ -12,8 +12,8 @@ export const dayCase: DayObservationCase = {
   gnomonHeightCm: 50,
   groundCondition: "flat-level",
   thermometerCondition: "shaded-ventilated",
-  solarNoonLabel: "이 자료의 남중 무렵 · 12:30",
-  limitationText: "연습용 가상 관측 기록이며 실제 날씨 예보가 아니에요.",
+  solarNoonLabel: "이 자료에서 태양이 가장 높은 때 · 12:30",
+  limitationText: "연습용 관측 기록이며 실제 날씨 예보가 아니에요.",
   points: [
     { id: "p-0830", order: 1, clockTime: "08:30", solarElevationDeg: 20, shadowLengthCm: 137, airTemperatureC: 16, weatherCode: "clear", measurementValidity: "reviewed-model" },
     { id: "p-1030", order: 2, clockTime: "10:30", solarElevationDeg: 40, shadowLengthCm: 60, airTemperatureC: 20, weatherCode: "clear", measurementValidity: "reviewed-model" },
@@ -57,7 +57,7 @@ export const statements: RelationshipStatement[] = [
     text: "어느 장소에서나 태양이 가장 높은 시각은 언제나 12:30이에요.",
     status: "too-broad",
     requiredPointIds: ["p-1230"],
-    explanation: "12:30은 이 가상 자료의 남중 무렵일 뿐이에요.",
+    explanation: "12:30은 이 연습용 자료에서 태양이 가장 높은 시각일 뿐이에요.",
   },
   {
     id: "all-clear-days",

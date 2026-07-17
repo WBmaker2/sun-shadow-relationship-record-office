@@ -17,9 +17,9 @@ const steps: { id: StepId; short: string; label: string }[] = [
   { id: "timeline", short: "1", label: "기록 복원" },
   { id: "opposite", short: "2", label: "반대 변화" },
   { id: "lag", short: "3", label: "기온 시간차" },
-  { id: "statements", short: "4", label: "문장 검수" },
-  { id: "season", short: "5", label: "계절 확장" },
-  { id: "result", short: "완료", label: "추론 기록" },
+  { id: "statements", short: "4", label: "문장 확인" },
+  { id: "season", short: "5", label: "계절 비교" },
+  { id: "result", short: "완료", label: "관계 찾기 기록" },
 ];
 
 export function SunShadowApp() {
@@ -30,6 +30,9 @@ export function SunShadowApp() {
   const stepIndex = steps.findIndex((item) => item.id === step);
   const currentStage = Math.min(stepIndex + 1, 6);
   const nextStep = stepIndex < steps.length - 1 ? steps[stepIndex + 1] : null;
+  const progressLabel = step === "result" ? "모든 활동 완료" : step === "season" ? "마지막 활동" : `현재 ${currentStage}단계 / 6단계`;
+  const nextLabel = step === "season" ? "다음 · 결과 보기" : nextStep ? `다음 · ${nextStep.label}` : "모든 활동 완료";
+  const kickerLabel = step === "result" ? "모든 활동 완료" : step === "season" ? "마지막 활동 · 계절 비교" : `기록 파일 ${currentStage} / 6`;
 
   useEffect(() => {
     mainHeadingRef.current?.focus();
@@ -63,13 +66,13 @@ export function SunShadowApp() {
         </ol>
       </nav>
       <section className="mobile-step-summary" aria-label="현재 학습 단계">
-        <div><strong>현재 {currentStage}단계 / 6단계</strong><span>{steps[stepIndex].label}</span></div>
+        <div><strong>{progressLabel}</strong><span>{steps[stepIndex].label}</span></div>
         <progress max="6" value={currentStage}>{currentStage} / 6</progress>
-        <p>{nextStep ? `다음 · ${nextStep.label}` : "모든 사건 기록 완료"}</p>
+        <p>{nextLabel}</p>
       </section>
 
       <main id="learning-main" className="learning-main">
-        <div className="step-kicker">기록 파일 {currentStage} / 6</div>
+        <div className="step-kicker">{kickerLabel}</div>
         <h1 ref={mainHeadingRef} tabIndex={-1} className="sr-focus-heading">
           {steps[stepIndex].label}
         </h1>
@@ -83,13 +86,19 @@ export function SunShadowApp() {
       </main>
 
       <footer className="site-footer">
-        <p><strong>안전 약속</strong> 태양을 직접 보지 말고 그림자를 이용해요.</p>
-        <p>v1.1.0 · 2026-07-17 · 개인정보와 학습 결과를 저장하지 않아요.</p>
+        <p><strong>안전 약속</strong> 태양을 직접 보지 않아요. 그림자를 이용해요.</p>
+        <p>v1.2.0 · 2026-07-18 · 개인정보와 학습 결과를 저장하지 않아요.</p>
       </footer>
 
       {dialog === "updates" && (
         <InfoDialog title="업데이트 내역" onClose={() => setDialog(null)}>
           <div className="update-entry">
+            <strong>2026-07-18 · v1.2.0</strong>
+            <p>어려운 과학 표현을 초등학생이 이해하기 쉬운 문장으로 바꿨어요.</p>
+            <p>활동마다 해야 할 일을 먼저 보여 주고, 그래프 다음에 숫자표가 보이도록 정리했어요.</p>
+            <p>문장 답을 확인하면 첫 번째로 다시 볼 문장으로 바로 이동해요.</p>
+          </div>
+          <div className="update-entry previous">
             <strong>2026-07-17 · v1.1.0</strong>
             <p>정답 뒤 자동 이동을 없애고 학생이 직접 다음 사건으로 이동하도록 바꿨어요.</p>
             <p>그래프 시각 버튼을 하나로 모으고 모바일 단계 안내와 구체적인 오답 힌트를 추가했어요.</p>
@@ -98,7 +107,7 @@ export function SunShadowApp() {
           <div className="update-entry previous">
             <strong>2026-07-17 · v1.0.0</strong>
             <p>관계 사건 5개와 추론 기록을 처음 만들었어요.</p>
-            <p>세 그래프의 최고·최저 시각과 기온 시간차를 비교할 수 있어요.</p>
+            <p>세 그래프에서 가장 높은 값과 가장 낮은 값의 시각, 기온 시간차를 비교할 수 있어요.</p>
           </div>
         </InfoDialog>
       )}
@@ -107,8 +116,9 @@ export function SunShadowApp() {
           <ul className="dialog-list">
             <li>이 앱은 실제 측정 대신 관계 해석을 연습합니다.</li>
             <li>야외 관측은 교사 감독 아래 그림자를 이용합니다.</li>
-            <li>기온은 그늘지고 통풍되는 곳에서 측정합니다.</li>
-            <li>세 그래프는 시간축만 같고 단위와 눈금은 다릅니다.</li>
+            <li>기온은 바람이 잘 통하는 그늘에서 측정합니다.</li>
+            <li>하루 중 태양이 가장 높이 보이는 때를 남중이라고 합니다.</li>
+            <li>세 그래프는 시각만 같고 단위와 눈금은 다릅니다.</li>
           </ul>
         </InfoDialog>
       )}

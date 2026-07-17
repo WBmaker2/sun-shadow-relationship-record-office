@@ -97,3 +97,22 @@ test("문장 확인은 쉬운 세 선택지와 첫 오답 이동을 제공한다
   assert.match(content, /태양 고도·그림자 길이·기온/);
   assert.match(css, /@media \(max-width: 620px\)[\s\S]*\.decision-buttons\s*\{[\s\S]*grid-template-columns:\s*repeat\(3,\s*1fr\)/);
 });
+
+test("마지막 활동과 완료 화면을 구분하고 v1.2.0을 기록한다", async () => {
+  const [app, season, result, packageJson] = await Promise.all([
+    readSource("src/app/SunShadowApp.tsx"),
+    readSource("src/features/SeasonMission.tsx"),
+    readSource("src/features/ResultRecord.tsx"),
+    readSource("package.json"),
+  ]);
+
+  assert.match(app, /마지막 활동/);
+  assert.match(app, /다음 · 결과 보기/);
+  assert.match(app, /모든 활동 완료/);
+  assert.match(app, /2026-07-18 · v1\.2\.0/);
+  assert.match(season, /가장 높은 태양 고도/);
+  assert.match(season, /겨울 30°·10시간/);
+  assert.match(result, /오늘의 관계 찾기 기록/);
+  assert.doesNotMatch(result, /세 변량 관계 추론 기록|관측 모형|말할 수 있는 범위/);
+  assert.equal(JSON.parse(packageJson).version, "1.2.0");
+});
