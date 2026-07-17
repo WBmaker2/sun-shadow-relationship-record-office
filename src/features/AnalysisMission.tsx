@@ -10,6 +10,7 @@ export function AnalysisMission({ mode, onBack, onComplete }: Props) {
   const [selected, setSelected] = useState<Record<string, string>>({});
   const [highlighted, setHighlighted] = useState("p-1230");
   const [message, setMessage] = useState("그래프와 표에서 같은 시각을 함께 살펴보세요.");
+  const [isComplete, setIsComplete] = useState(false);
   const isOpposite = mode === "opposite";
 
   function checkAnswer() {
@@ -19,7 +20,12 @@ export function AnalysisMission({ mode, onBack, onComplete }: Props) {
     setMessage(correct
       ? isOpposite ? "고도 최고와 그림자 최저가 12:30으로 같아요!" : "기온 최고가 2시간 늦게 나타났어요!"
       : isOpposite ? "가장 높은 고도와 가장 짧은 그림자를 다시 찾아보세요." : "태양 고도와 기온의 가장 높은 값을 따로 찾아보세요.");
-    if (correct) window.setTimeout(onComplete, 700);
+    setIsComplete(correct);
+  }
+
+  function updateSelection(key: string, value: string) {
+    setSelected({ ...selected, [key]: value });
+    setIsComplete(false);
   }
 
   return (
@@ -37,16 +43,17 @@ export function AnalysisMission({ mode, onBack, onComplete }: Props) {
         <aside className="question-panel">
           <span className="panel-tab">관계 판정표</span>
           <h3>{isOpposite ? "같은 시각을 찾으세요" : "최고 시각의 차이를 찾으세요"}</h3>
-          <TimeQuestion label="태양 고도가 가장 높은 때" value={selected.solar} onChange={(value) => setSelected({ ...selected, solar: value })} />
+          <TimeQuestion label="태양 고도가 가장 높은 때" value={selected.solar} onChange={(value) => updateSelection("solar", value)} />
           {isOpposite
-            ? <TimeQuestion label="그림자가 가장 짧은 때" value={selected.shadow} onChange={(value) => setSelected({ ...selected, shadow: value })} />
-            : <TimeQuestion label="기온이 가장 높은 때" value={selected.temperature} onChange={(value) => setSelected({ ...selected, temperature: value })} />}
+            ? <TimeQuestion label="그림자가 가장 짧은 때" value={selected.shadow} onChange={(value) => updateSelection("shadow", value)} />
+            : <TimeQuestion label="기온이 가장 높은 때" value={selected.temperature} onChange={(value) => updateSelection("temperature", value)} />}
           <div className="reason-card">
             <strong>{isOpposite ? "관계 힌트" : "시간차 힌트"}</strong>
             <p>{isOpposite ? "태양 고도 60°와 그림자 29cm가 있는 열을 찾아보세요." : "12:30의 기온은 24°C, 14:30은 27°C예요."}</p>
           </div>
-          <button type="button" className="primary-button full" onClick={checkAnswer}>근거 확인하기</button>
+          {!isComplete && <button type="button" className="primary-button full" onClick={checkAnswer}>근거 확인하기</button>}
           <p className="live-message" aria-live="polite">{message}</p>
+          {isComplete && <div className="completion-panel compact" role="status"><div><strong>관계 근거 확인 완료</strong><p>그래프와 표의 같은 시각을 다시 살펴봐도 좋아요.</p></div><button type="button" className="primary-button" onClick={onComplete}>다음 사건으로</button></div>}
         </aside>
       </div>
       <ObservationTable highlighted={highlighted} onSelect={setHighlighted} />

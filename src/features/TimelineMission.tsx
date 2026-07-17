@@ -10,13 +10,34 @@ type Props = { onBack: () => void; onComplete: () => void };
 export function TimelineMission({ onBack, onComplete }: Props) {
   const [placedIds, setPlacedIds] = useState<string[]>([]);
   const [message, setMessage] = useState("시각 카드를 오전부터 차례로 선택하세요.");
+  const [isComplete, setIsComplete] = useState(false);
+  const [firstWrongIndex, setFirstWrongIndex] = useState<number | null>(null);
   const available = shuffledIds.filter((id) => !placedIds.includes(id));
 
   function checkOrder() {
     const answer = dayCase.points.map((point) => point.id);
-    const correct = placedIds.every((id, index) => id === answer[index]);
-    setMessage(correct ? "다섯 시각을 바르게 복원했어요!" : "시간의 앞뒤를 다시 확인해 보세요.");
-    if (correct) window.setTimeout(onComplete, 650);
+    const wrongIndex = placedIds.findIndex((id, index) => id !== answer[index]);
+    const correct = wrongIndex === -1 && placedIds.length === answer.length;
+
+    setIsComplete(correct);
+    setFirstWrongIndex(correct ? null : wrongIndex);
+    setMessage(correct
+      ? "다섯 시각을 바르게 복원했어요! 성공 기록을 읽고 다음 사건으로 이동하세요."
+      : `${wrongIndex + 1}번째 자리부터 다시 확인해요. 이 자리에는 ${dayCase.points[wrongIndex].clockTime} 기록이 와야 해요.`);
+  }
+
+  function placeCard(id: string, clockTime: string) {
+    setPlacedIds([...placedIds, id]);
+    setIsComplete(false);
+    setFirstWrongIndex(null);
+    setMessage(`${clockTime} 카드를 ${placedIds.length + 1}번째에 놓았어요.`);
+  }
+
+  function undoCard() {
+    setPlacedIds(placedIds.slice(0, -1));
+    setIsComplete(false);
+    setFirstWrongIndex(null);
+    setMessage("마지막 카드를 되돌렸어요.");
   }
 
   return (
@@ -32,7 +53,7 @@ export function TimelineMission({ onBack, onComplete }: Props) {
           <div className="time-card-list">
             {available.map((id) => {
               const point = dayCase.points.find((item) => item.id === id)!;
-              return <button key={id} type="button" className="time-card" onClick={() => { setPlacedIds([...placedIds, id]); setMessage(`${point.clockTime} 카드를 ${placedIds.length + 1}번째에 놓았어요.`); }}><strong>{point.clockTime}</strong><span>기록 열기</span></button>;
+              return <button key={id} type="button" className="time-card" onClick={() => placeCard(id, point.clockTime)}><strong>{point.clockTime}</strong><span>기록 열기</span></button>;
             })}
             {available.length === 0 && <p className="empty-bank">모든 카드를 기록판에 놓았어요.</p>}
           </div>
@@ -43,7 +64,7 @@ export function TimelineMission({ onBack, onComplete }: Props) {
             {Array.from({ length: 5 }).map((_, index) => {
               const point = dayCase.points.find((item) => item.id === placedIds[index]);
               return (
-                <li key={index} className={point ? "filled" : ""}>
+                <li key={index} className={`${point ? "filled" : ""} ${firstWrongIndex === index ? "wrong-slot" : ""}`}>
                   <span className="slot-index">{index + 1}</span>
                   {point ? <><strong>{point.clockTime}</strong><span>고도 {point.solarElevationDeg}°</span><span>그림자 {point.shadowLengthCm}cm</span><span>기온 {point.airTemperatureC}°C</span></> : <span className="slot-empty">시각 카드를 선택하세요</span>}
                 </li>
@@ -51,10 +72,11 @@ export function TimelineMission({ onBack, onComplete }: Props) {
             })}
           </ol>
           <div className="board-controls">
-            <button type="button" className="secondary-button" disabled={!placedIds.length} onClick={() => { setPlacedIds(placedIds.slice(0, -1)); setMessage("마지막 카드를 되돌렸어요."); }}>한 장 되돌리기</button>
+            <button type="button" className="secondary-button" disabled={!placedIds.length} onClick={undoCard}>한 장 되돌리기</button>
             <button type="button" className="primary-button" disabled={placedIds.length < 5} onClick={checkOrder}>순서 확인하기</button>
           </div>
           <p className="live-message" aria-live="polite">{message}</p>
+          {isComplete && <div className="completion-panel" role="status"><div><strong>시간 기록판 검수 완료</strong><p>정답과 성공 문장을 충분히 확인한 뒤 이동해도 괜찮아요.</p></div><button type="button" className="primary-button" onClick={onComplete}>다음 사건으로</button></div>}
         </div>
       </div>
       <div className="step-actions"><button type="button" className="text-button" onClick={onBack}>← 이전 안내</button></div>

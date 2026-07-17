@@ -13,11 +13,12 @@ const labels: Record<RelationStatus, string> = {
 export function StatementMission({ onBack, onComplete }: { onBack: () => void; onComplete: () => void }) {
   const [answers, setAnswers] = useState<Record<string, RelationStatus>>({});
   const [checked, setChecked] = useState(false);
+  const [isComplete, setIsComplete] = useState(false);
   const correctCount = statements.filter((statement) => answers[statement.id] === statement.status).length;
 
   function check() {
     setChecked(true);
-    if (correctCount === statements.length) window.setTimeout(onComplete, 900);
+    setIsComplete(correctCount === statements.length);
   }
 
   return (
@@ -32,7 +33,7 @@ export function StatementMission({ onBack, onComplete }: { onBack: () => void; o
               <span className="statement-index">{String(index + 1).padStart(2, "0")}</span>
               <div className="statement-body"><p>{statement.text}</p>
                 <fieldset><legend className="sr-only">문장 판정</legend><div className="decision-buttons">
-                  {(Object.keys(labels) as RelationStatus[]).map((status) => <label key={status}><input type="radio" name={statement.id} checked={answers[statement.id] === status} onChange={() => { setAnswers({ ...answers, [statement.id]: status }); setChecked(false); }} /><span>{labels[status]}</span></label>)}
+                  {(Object.keys(labels) as RelationStatus[]).map((status) => <label key={status}><input type="radio" name={statement.id} checked={answers[statement.id] === status} onChange={() => { setAnswers({ ...answers, [statement.id]: status }); setChecked(false); setIsComplete(false); }} /><span>{labels[status]}</span></label>)}
                 </div></fieldset>
                 {checked && answers[statement.id] && <p className="answer-note">{isCorrect ? "✓ " : "다시 생각해요 · "}{statement.explanation}</p>}
               </div>
@@ -40,7 +41,7 @@ export function StatementMission({ onBack, onComplete }: { onBack: () => void; o
           );
         })}
       </div>
-      <div className="submit-strip"><div><strong>{checked ? `${correctCount} / ${statements.length}개 확인` : "여섯 문장을 모두 판정하세요"}</strong><p>{checked && correctCount < statements.length ? "설명을 읽고 선택을 고쳐도 괜찮아요." : "관계가 보여도 원인이라고 바로 말할 수는 없어요."}</p></div><button type="button" className="primary-button" disabled={Object.keys(answers).length < statements.length} onClick={check}>문장 검수하기</button></div>
+      <div className={`submit-strip ${isComplete ? "complete" : ""}`} role={isComplete ? "status" : undefined}><div><strong>{checked ? `${correctCount} / ${statements.length}개 확인` : `판정 완료 ${Object.keys(answers).length} / ${statements.length}`}</strong><p>{isComplete ? "여섯 문장의 근거를 모두 바르게 구분했어요." : checked && correctCount < statements.length ? "설명을 읽고 선택을 고쳐도 괜찮아요." : "관계가 보여도 원인이라고 바로 말할 수는 없어요."}</p></div>{isComplete ? <button type="button" className="primary-button" onClick={onComplete}>다음 사건으로</button> : <button type="button" className="primary-button" disabled={Object.keys(answers).length < statements.length} onClick={check}>문장 검수하기</button>}</div>
       <div className="step-actions"><button type="button" className="text-button" onClick={onBack}>← 이전 사건</button></div>
     </section>
   );
