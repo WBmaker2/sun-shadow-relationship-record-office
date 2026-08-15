@@ -30,3 +30,13 @@ npm run build
 ## 안전
 
 태양을 맨눈이나 카메라·망원경·쌍안경·돋보기로 직접 관찰하지 않습니다. 실제 야외 관측은 교사 감독 아래 그림자를 이용하며 기온은 그늘지고 통풍되는 곳에서 측정합니다.
+
+## GitHub Pages 배포
+
+서버·로그인·외부 API 없이 실행되는 학습 화면은 GitHub Pages에서 제공합니다.
+
+배포 주소: https://wbmaker2.github.io/sun-shadow-relationship-record-office/
+
+```bash
+npm run build:pages
+```

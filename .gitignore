@@ -38,10 +38,12 @@ yarn-error.log*
 next-env.d.ts
 *.tsbuildinfo
 /dist/
+/dist-pages/
 /.wrangler/
 /outputs/
 /work/
 /.gstack/
 .gstack/
 /.playwright-mcp/
+/.playwright-cli/
 /sun-shadow-improved-*.png
