@@ -27,14 +27,18 @@
 - `npm run validate:content` 통과
 - `npm test` 통과(17개 + 서버 렌더링)
 - `npm run build:pages` 통과
-- 공개 Pages HTML·자산은 기존 배포에서 HTTP 200 확인
+- 공개 Pages HTML·자산은 새 배포에서 HTTP 200 확인(새 v1.3.0 번들 문구 포함)
 - 현재 Mac의 Chrome/Playwright는 동일한 권한 부트스트랩 오류로 직접 브라우저 검증 불가(3회 후 중단)
 
 ### 이해 확인 메모
 
 실제 학생에게 묻지는 않았지만, `자료만으로 알 수 없어요`는 다른 조건을 더 살펴보는 말이고 `모든 경우라고 말했어요`는 이 자료 밖까지 넓힌 말이라는 기준으로 DOM 문구를 검토했습니다. 실제 학생 3~5명의 선택 이유는 별도 수업 관찰이 필요합니다.
 
-## 다음 배포 전 확인
+## 배포 완료 확인
 
-새 변경은 아직 GitHub Pages에 재배포하지 않았습니다. 커밋·푸시 후 Actions 성공, 320/375/1280px learner path, 콘솔 오류 0건을 같은 시나리오로 확인해야 합니다.
+- 커밋: `e64b3b0` (`feat: improve elementary learner UX`)
+- GitHub Actions: [Deploy GitHub Pages 실행 33393697928](https://github.com/WBmaker2/sun-shadow-relationship-record-office/actions/runs/33393697928) 성공
+- 공개 주소: https://wbmaker2.github.io/sun-shadow-relationship-record-office/
+- 공개 HTML은 새 JS/CSS 자산을 가리키고, 자산 응답은 HTTP 200입니다.
+- 320/375/1280px 실기기·콘솔 검증은 브라우저 실행 환경 차단으로 미실행 상태입니다.
 
