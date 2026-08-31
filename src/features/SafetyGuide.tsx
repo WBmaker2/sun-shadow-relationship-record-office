@@ -27,7 +27,7 @@ export function SafetyGuide({ onComplete }: { onComplete: () => void }) {
           <label><input type="checkbox" checked={checks.model} onChange={(event) => setChecks({ ...checks, model: event.target.checked })} /><span>연습용 숫자이며 실제 날씨가 아님을 알기</span></label>
         </fieldset>
         <p className="button-help" aria-live="polite">{allChecked ? "안전 약속을 모두 확인했어요." : "안전 약속 3가지를 모두 확인하면 시작할 수 있어요."}</p>
-        <button type="button" className="primary-button" disabled={!allChecked} onClick={onComplete}>안전하게 시작하기 <span aria-hidden="true">→</span></button>
+        <button type="button" className={`primary-button ${allChecked ? "gi-pulse" : ""}`} disabled={!allChecked} onClick={onComplete}>안전하게 시작하기 <span aria-hidden="true">→</span></button>
       </div>
 
       <div className="concept-board" aria-label="태양 고도와 그림자 개념 안내">

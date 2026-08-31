@@ -74,10 +74,10 @@ export function TimelineMission({ onBack, onComplete }: Props) {
           </ol>
           <div className="board-controls">
             <button type="button" className="secondary-button" disabled={!placedIds.length} onClick={undoCard}>한 장 되돌리기</button>
-            <button type="button" className="primary-button" disabled={placedIds.length < 5} onClick={checkOrder}>순서 확인하기</button>
+            <button type="button" className={`primary-button ${placedIds.length === 5 ? "gi-pulse" : ""}`} disabled={placedIds.length < 5} onClick={checkOrder}>순서 확인하기</button>
           </div>
           <p className="live-message" aria-live="polite">{message}</p>
-          {isComplete && <div className="completion-panel" role="status"><div><strong>시간 기록판 검수 완료</strong><p>정답과 성공 문장을 충분히 확인한 뒤 이동해도 괜찮아요.</p></div><button type="button" className="primary-button" onClick={onComplete}>다음 사건으로</button></div>}
+          {isComplete && <div className="completion-panel" role="status"><div><strong>시간 기록판 검수 완료</strong><p>정답과 성공 문장을 충분히 확인한 뒤 이동해도 괜찮아요.</p></div><button type="button" className="primary-button gi-pulse" onClick={onComplete}>다음 사건으로</button></div>}
         </div>
       </div>
       <div className="step-actions"><button type="button" className="text-button" onClick={onBack}>← 이전 안내</button></div>

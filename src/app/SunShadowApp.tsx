@@ -68,7 +68,7 @@ export function SunShadowApp() {
       </nav>
       <section className="mobile-step-summary" aria-label="현재 학습 단계">
         <div><strong>{progressLabel}</strong><span>{steps[stepIndex].label}</span></div>
-        <progress max="6" value={currentStage}>{currentStage} / 6</progress>
+        <progress max="6" value={currentStage} aria-label="학습 진행률">{currentStage} / 6</progress>
         <p>{nextLabel}</p>
       </section>
 
@@ -88,12 +88,18 @@ export function SunShadowApp() {
 
       <footer className="site-footer">
         <p><strong>안전 약속</strong> 태양을 직접 보지 않아요. 그림자를 이용해요.</p>
-        <p>v1.2.0 · 2026-07-18 · 개인정보와 학습 결과를 저장하지 않아요.</p>
+        <p>v1.3.0 · 2026-08-31 · 개인정보와 학습 결과를 저장하지 않아요.</p>
       </footer>
 
       {dialog === "updates" && (
         <InfoDialog title="업데이트 내역" onClose={() => setDialog(null)}>
           <div className="update-entry">
+            <strong>2026-08-31 · v1.3.0</strong>
+            <p>문장 선택지를 자료의 한계와 모든 경우의 말로 나누어 더 쉽게 읽도록 바꿨어요.</p>
+            <p>그래프 시간축에 분까지 표시하고, 지금 눌러야 할 다음 버튼을 부드럽게 알려 줘요.</p>
+            <p>좁은 화면에서도 선택지와 결과 제목을 편하게 읽도록 다듬었어요.</p>
+          </div>
+          <div className="update-entry previous">
             <strong>2026-07-18 · v1.2.0</strong>
             <p>어려운 과학 표현을 초등학생이 이해하기 쉬운 문장으로 바꿨어요.</p>
             <p>활동마다 해야 할 일을 먼저 보여 주고, 그래프 다음에 숫자표가 보이도록 정리했어요.</p>

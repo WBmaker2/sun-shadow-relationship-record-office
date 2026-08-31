@@ -7,11 +7,14 @@ import { SmallMultipleCharts } from "../visualization/SmallMultipleCharts";
 type Props = { mode: "opposite" | "lag"; onBack: () => void; onComplete: () => void };
 
 export function AnalysisMission({ mode, onBack, onComplete }: Props) {
+  const isOpposite = mode === "opposite";
   const [selected, setSelected] = useState<Record<string, string>>({});
   const [highlighted, setHighlighted] = useState("p-1230");
-  const [message, setMessage] = useState("그래프와 숫자표에서 같은 시각을 함께 살펴보세요.");
+  const [message, setMessage] = useState(isOpposite
+    ? "그래프에서 가장 높은 값과 가장 짧은 값을 찾아 시각을 골라요."
+    : "그래프에서 태양 고도와 기온이 가장 높은 시각을 골라요.");
   const [isComplete, setIsComplete] = useState(false);
-  const isOpposite = mode === "opposite";
+  const canCheck = isOpposite ? Boolean(selected.solar && selected.shadow) : Boolean(selected.solar && selected.temperature);
 
   function checkAnswer() {
     const correct = isOpposite
@@ -26,6 +29,7 @@ export function AnalysisMission({ mode, onBack, onComplete }: Props) {
   function updateSelection(key: string, value: string) {
     setSelected({ ...selected, [key]: value });
     setIsComplete(false);
+    setMessage("바꾼 답을 다시 확인해 보세요.");
   }
 
   return (
@@ -33,8 +37,8 @@ export function AnalysisMission({ mode, onBack, onComplete }: Props) {
       <div className="mission-heading-row">
         <div>
           <p className="mission-number">사건 {isOpposite ? "2" : "3"} · 그래프 살펴보기</p>
-          <h2 id="analysis-title">{isOpposite ? "고도와 그림자의 반대 움직임" : "기온 최고점은 조금 늦어요"}</h2>
-          <p>{isOpposite ? "가장 높은 값과 가장 낮은 값이 나타난 시각을 찾아요." : "태양 높이와 기온이 가장 높은 시각을 따로 비교해요."}</p>
+          <h2 id="analysis-title">{isOpposite ? "태양이 높을수록 그림자는 어떻게 될까요?" : "기온은 언제 가장 높을까요?"}</h2>
+          <p>{isOpposite ? "태양이 높아질 때 그림자 길이가 어떻게 바뀌는지 찾아요." : "태양 고도와 기온이 가장 높은 시각을 따로 찾아요."}</p>
         </div>
         <div className="legend-pills"><span>시각은 같아요</span><span>단위는 달라요</span></div>
       </div>
@@ -47,7 +51,7 @@ export function AnalysisMission({ mode, onBack, onComplete }: Props) {
           <span className="panel-tab">답 고르기</span>
           <h3>{isOpposite ? "같은 시각을 찾으세요" : "최고 시각의 차이를 찾으세요"}</h3>
           <ol className="task-steps" aria-label="문제 푸는 순서">
-            <li>가장 높은 값과 가장 낮은 값을 찾아요.</li>
+            <li>{isOpposite ? "가장 높은 값과 가장 낮은 값을 찾아요." : "태양 고도와 기온의 가장 높은 값을 찾아요."}</li>
             <li>그 아래의 시각을 골라요.</li>
             <li>답과 이유를 확인해요.</li>
           </ol>
@@ -59,9 +63,9 @@ export function AnalysisMission({ mode, onBack, onComplete }: Props) {
             <strong>{isOpposite ? "숫자표 도움말" : "시간차 도움말"}</strong>
             <p>{isOpposite ? "숫자표에서 60°와 29cm가 있는 가로줄을 찾아요." : "12:30의 기온은 24°C, 14:30은 27°C예요."}</p>
           </div>
-          {!isComplete && <button type="button" className="primary-button full" onClick={checkAnswer}>답과 이유 확인하기</button>}
+          {!isComplete && <button type="button" className={`primary-button full ${canCheck ? "gi-pulse" : ""}`} disabled={!canCheck} onClick={checkAnswer}>답과 이유 확인하기</button>}
           <p className="live-message" aria-live="polite">{message}</p>
-          {isComplete && <div className="completion-panel compact" role="status"><div><strong>답과 이유 확인 완료</strong><p>그래프와 숫자표의 같은 시각을 다시 살펴봐도 좋아요.</p></div><button type="button" className="primary-button" onClick={onComplete}>다음 사건으로</button></div>}
+          {isComplete && <div className="completion-panel compact" role="status"><div><strong>답과 이유 확인 완료</strong><p>그래프와 숫자표의 같은 시각을 다시 살펴봐도 좋아요.</p></div><button type="button" className="primary-button gi-pulse" onClick={onComplete}>다음 사건으로</button></div>}
         </aside>
       </div>
       <div className="step-actions"><button type="button" className="text-button" onClick={onBack}>← 이전 사건</button></div>
